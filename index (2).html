@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE MIND GAME — لعبة العقل</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bk:#050505;--bl:#650000;--cd:#171717;--tx:#D8D8D8;--gl:#ff1a1a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bk);color:var(--tx);font-family:'Amiri',serif;font-size:19px;line-height:1.9;overflow-x:hidden}
+#bg,#fog,#fl,#vg{position:fixed;inset:0;pointer-events:none}
+#bg{opacity:.5;transition:opacity 1.2s;filter:blur(1.5px)}#bg svg{width:100%;height:100%}
+#fog{background:radial-gradient(ellipse 60% 40% at 20% 70%,rgba(120,120,120,.16),transparent),radial-gradient(ellipse 50% 40% at 80% 30%,rgba(100,0,0,.2),transparent);filter:blur(30px);animation:fg 22s ease-in-out infinite alternate}
+@keyframes fg{to{transform:translate(8%,-5%) scale(1.25)}}
+#fl{background:#000;animation:fk 7s steps(1) infinite}
+@keyframes fk{0%,100%{opacity:0}30%{opacity:.0}31%{opacity:.5}32%{opacity:.05}33%{opacity:.35}34%{opacity:0}71%{opacity:.4}72%{opacity:0}}
+#vg{background:radial-gradient(ellipse at center,transparent 35%,#000 100%)}
+#app{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 18px 40px;text-align:center}
+#app.in>*{animation:fi 1.1s both}@keyframes fi{from{opacity:0;filter:blur(6px)}}
+.gl #app{animation:gj .6s steps(2)}.gl #bg{filter:hue-rotate(90deg) blur(0)}
+@keyframes gj{0%{transform:translate(-8px,2px);text-shadow:4px 0 red,-4px 0 cyan}25%{transform:translate(9px,-3px) skewX(6deg);clip-path:inset(20% 0 40% 0)}50%{transform:translate(-4px,4px);clip-path:inset(0 0 60% 0)}75%{transform:translate(6px,0) skewX(-5deg);clip-path:inset(50% 0 5% 0)}}
+.big{font-size:clamp(26px,6vw,44px);white-space:pre-line;min-height:3.8em;margin:0 0 24px}
+.red{color:var(--gl);text-shadow:0 0 14px #a00}
+button{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bl);padding:10px 34px;cursor:pointer;transition:.25s;box-shadow:0 0 0 #000}
+button:hover:not(:disabled),button:focus-visible{background:var(--bl);box-shadow:0 0 18px #650000;outline:none}
+button:disabled{opacity:.3;cursor:not-allowed}
+.card{background:rgba(23,23,23,.88);border:1px solid #2a0000;border-top:2px solid var(--bl);padding:26px 22px;width:min(640px,100%);box-shadow:0 0 40px #000}
+.st{font-size:1.15em;min-height:2.6em;margin:0 0 6px}.qq{color:var(--gl);font-size:.9em;margin:6px 0 14px;opacity:.85}
+.op{display:block;width:100%;margin:9px 0;text-align:right;padding:11px 16px}.op.sel{background:var(--bl);border-color:var(--gl)}
+.rv{margin:16px 0 4px;color:var(--gl);font-style:italic;min-height:3em}
+#pb{position:fixed;top:0;left:0;right:0;height:4px;background:#111;z-index:9}#pf{height:100%;width:0;background:var(--bl);box-shadow:0 0 10px var(--gl);transition:width .8s}
+#pl{position:fixed;top:10px;right:14px;font-size:14px;opacity:.6;z-index:9}
+#mu{position:fixed;top:8px;left:10px;z-index:9;padding:2px 12px;font-size:14px}
+.msg{position:fixed;z-index:5;color:var(--gl);font-size:22px;text-shadow:0 0 12px red;pointer-events:none;animation:ms 2.6s both}
+@keyframes ms{0%,100%{opacity:0}15%,70%{opacity:.9}}
+.eye{position:fixed;z-index:1;width:70px;pointer-events:none;animation:ms 3.5s both}
+.dos{width:min(680px,100%);text-align:right;background:#0c0c0c;border:1px solid var(--bl);padding:26px 20px;position:relative;box-shadow:0 0 60px #300;animation:fi 2s both}
+.dos h2{margin:0 0 4px;color:var(--gl);font-size:1.6em}.dos h3{color:var(--gl);margin:22px 0 4px;border-bottom:1px solid #300;font-size:1.1em}
+.dos p{margin:4px 0}.stamp{position:absolute;top:14px;left:12px;border:3px solid var(--bl);color:var(--bl);padding:0 10px;transform:rotate(-12deg);font-weight:700;font-size:20px;opacity:.9}
+.bar{display:flex;align-items:center;gap:10px;font-size:16px}.bar span:first-child{width:140px}.bar i{flex:1;height:8px;background:#1b1b1b;display:block}.bar b{display:block;height:100%;width:0;background:var(--bl);box-shadow:0 0 8px var(--gl);transition:width 2s}
+.rd{background:#000;color:#000;padding:0 14px;margin:0 3px}.cap{font-size:14px;opacity:.55;margin-top:20px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style></head><body>
+<div id="bg"></div><div id="fog"></div><div id="fl"></div><div id="vg"></div>
+<div id="pb"><div id="pf"></div></div><div id="pl"></div><button id="mu">🔊 الصوت</button>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),W=$('#app'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let run=0,A,N=21,done=0;
+/* ---------- audio ---------- */
+let ac,mg,muted=false;
+function initAudio(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.5;mg.connect(ac.destination);
+[55,58.3,110.5].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),l=ac.createBiquadFilter();o.type=i==2?'sine':'sawtooth';o.frequency.value=f;g.gain.value=i==2?.03:.05;l.type='lowpass';l.frequency.value=180;o.connect(l);l.connect(g);g.connect(mg);o.start()});
+const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+const n=ac.createBufferSource();n.buffer=b;n.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=420;bp.Q.value=.6;const ng=ac.createGain();ng.gain.value=.04;const lf=ac.createOscillator(),lg=ac.createGain();lf.frequency.value=.13;lg.gain.value=.03;lf.connect(lg);lg.connect(ng.gain);n.connect(bp);bp.connect(ng);ng.connect(mg);n.start();lf.start();
+setInterval(()=>{if(Math.random()<.4)tn(58,1.2,'sine',.5,true)},8000)}catch(e){}}
+function tn(f,d,t,v,k){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;if(k)o.frequency.exponentialRampToValueAtTime(30,ac.currentTime+d);g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(mg);o.start();o.stop(ac.currentTime+d)}
+const sClick=()=>tn(180,.25,'triangle',.18,true),sGl=()=>{tn(900,.25,'sawtooth',.08);tn(70,.4,'square',.1,true)};
+$('#mu').onclick=()=>{initAudio();muted=!muted;if(mg)mg.gain.value=muted?0:.5;$('#mu').textContent=muted?'🔇 مكتوم':'🔊 الصوت'};
+/* ---------- scenes ---------- */
+const SC=[
+`<rect width=400 height=300 fill=url(#g)/><polygon points="0,0 165,115 165,185 0,300" fill="#0a0a0a"/><polygon points="400,0 235,115 235,185 400,300" fill="#0a0a0a"/><rect x=165 y=115 width=70 height=70 fill="#000"/><rect x=192 y=130 width=16 height=55 fill="#3a0000"/><polygon points="0,300 165,185 235,185 400,300" fill="#111"/>`,
+`<rect width=400 height=300 fill=url(#g)/><rect x=120 y=40 width=160 height=260 fill="#0b0b0b" stroke="#222"/><polygon points="150,50 150,290 215,280 215,60" fill="#000"/><rect x=212 y=60 width=6 height=220 fill="#650000"/><rect x=0 y=280 width=400 height=20 fill="#111"/>`,
+`<rect width=400 height=300 fill=url(#g)/><g fill="#000"><circle cx=90 cy=130 r=22 /><path d="M40 300 Q50 170 90 160 Q130 170 140 300Z"/><circle cx=300 cy=150 r=17 /><path d="M265 300 Q272 190 300 180 Q330 190 335 300Z"/><circle cx=200 cy=110 r=11 /><path d="M180 200 Q184 130 200 122 Q216 130 220 200Z"/></g>`,
+`<rect width=400 height=300 fill=#030303 />`,
+`<rect width=400 height=300 fill=url(#g)/><ellipse cx=200 cy=150 rx=70 ry=100 fill="#1a1a1a"/><ellipse cx=172 cy=125 rx=14 ry=20 fill="#000"/><ellipse cx=228 cy=125 rx=14 ry=20 fill="#000"/><path d="M165 205 Q200 235 235 205" stroke="#000" stroke-width=6 fill=none />`];
+function scene(i){let e='';if(i==3)for(let k=0;k<9;k++){const x=30+Math.random()*340,y=30+Math.random()*240;e+=`<g style="animation:ms ${4+Math.random()*4}s ${Math.random()*3}s infinite"><ellipse cx=${x} cy=${y} rx=7 ry=3 fill="#ddd"/><ellipse cx=${x+22} cy=${y} rx=7 ry=3 fill="#ddd"/><circle cx=${x} cy=${y} r=1.6 fill="#800"/><circle cx=${x+22} cy=${y} r=1.6 fill="#800"/></g>`}
+$('#bg').innerHTML=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id=g cx=.5 cy=.5 r=.7><stop offset=0 stop-color="#3a0000"/><stop offset=1 stop-color="#000"/></radialGradient></defs>${SC[i]}${e}</svg>`}
+/* ---------- random scares ---------- */
+const MS=['هو يراقبك','لا تلتفت','أنت لست وحدك','نحن نسجّل اختياراتك','لماذا تردّدت؟','اقتربت...'];
+setInterval(()=>{if(!run||Math.random()<.5)return;const m=document.createElement('div');if(Math.random()<.5){m.className='msg';m.textContent=MS[Math.random()*MS.length|0];m.style.cssText=`top:${15+Math.random()*70}%;left:${5+Math.random()*60}%`}else{m.className='eye';m.innerHTML='<svg viewBox="0 0 70 20"><ellipse cx=15 cy=10 rx=12 ry=5 fill="#ddd"/><ellipse cx=50 cy=10 rx=12 ry=5 fill="#ddd"/><circle cx=15 cy=10 r=3 fill="#a00"/><circle cx=50 cy=10 r=3 fill="#a00"/></svg>';m.style.cssText=`top:${10+Math.random()*80}%;left:${Math.random()*85}%`}
+document.body.appendChild(m);setTimeout(()=>m.remove(),3600)},9000);
+/* ---------- helpers ---------- */
+async function ty(el,t,sp=32,id=run){el.textContent='';for(const c of t){if(id!==run)return;el.textContent+=c;await sleep(sp)}}
+async function gl(){sGl();document.body.classList.add('gl');await sleep(600);document.body.classList.remove('gl')}
+function put(h){W.classList.remove('in');W.innerHTML=h;void W.offsetWidth;W.classList.add('in')}
+function add(s,t){for(const k in t)A[s][k]=(A[s][k]||0)+t[k]}
+const sum=(k,f,to)=>{let v=0;for(let s=f;s<=to;s++)v+=A[s][k]||0;return v},tot=k=>sum(k,0,4),late=k=>sum(k,1,4),early=k=>sum(k,0,0);
+function prog(){$('#pf').style.width=(done/N*100)+'%';$('#pl').textContent=done?done+' / '+N:''}
+/* ---------- content ---------- */
+const ST=[['المرحلة الأولى','من أنت؟',''],['المرحلة الثانية','لا تحكم بسرعة','ما حكمك؟'],['المرحلة الثالثة','الحقيقة ليست دائماً واضحة','ما اختيارك؟'],['المرحلة الرابعة','اختبر قراراتك','ما قرارك؟'],['المرحلة الخامسة','الاختبار الأخير','ما فعلك؟']];
+const D=[
+[['هل تثق بالآخرين بسهولة؟',[['نعم، بسهولة',{T:2}],['بحذر',{T:1,L:1}],['نادراً جداً',{T:-2,S:1}]]],
+['هل تتخذ قراراتك بالعقل أم بالعاطفة؟',[['بالعقل',{L:2}],['بالعاطفة',{E:2}],['بالاثنين حسب الموقف',{L:1,E:1}]]],
+['هل تهتم برأي الآخرين؟',[['كثيراً',{E:1,T:1}],['قليلاً',{L:1}],['لا يعنيني',{C:1,S:1}]]],
+['هل تسامح بسهولة؟',[['نعم',{E:2,T:1}],['أسامح لكن لا أنسى',{L:1,E:1}],['بصعوبة',{C:1,T:-1}]]],
+['هل تفضل الوحدة أم التجمعات؟',[['الوحدة',{S:2}],['التجمعات',{E:1,T:1}],['حسب مزاجي',{I:1}]]],
+['هل تحب السيطرة على المواقف؟',[['نعم',{C:2}],['أترك الأمور تسير',{A:1,I:1}],['عند الضرورة فقط',{C:1,L:1}]]],
+['هل تخفي مشاعرك؟',[['دائماً',{S:2}],['أحياناً',{S:1}],['مشاعري مكشوفة',{E:1,T:1}]]],
+['هل تثق بحدسك؟',[['تماماً',{I:2}],['أحياناً',{I:1,L:1}],['أفضّل الدليل',{L:2}]]],
+['هل تندم على قراراتك؟',[['كثيراً',{E:1,A:-1}],['نادراً',{C:1,I:1}],['أتعلّم منها',{L:1,A:1}]]]],
+[['رجل يقف كل ليلة منتصف الليل أمام باب جاره، يحدّق فيه دون أن يطرق.',[['مجرم يخطط لشيء',{H:2,T:-1}],['إنسان وحيد يحتاج أحداً',{E:2,T:1}],['لا أعرف؛ أحتاج مزيداً',{A:2,L:1}]]],
+['امرأة وجدت محفظة فيها مال كثير وبطاقة صاحبها. أخذت المال وأعادت المحفظة.',[['سارقة',{H:2,L:1}],['محتاجة أعادت ما لا يخصها',{E:2}],['الفعل خطأ والنية مجهولة',{A:2,L:2}]]],
+['غريب عرض عليك مساعدة مجانية في ليلة ممطرة وأنت وحدك.',[['أقبل',{T:2,I:1}],['أرفض',{T:-2,C:1}],['أقبل وأبقى حذراً',{L:1,T:1}]]]],
+[['وجدوا طبيباً عند سرير مريض توفي للتو، ويداه ملطخّتان بالدم.',[['أخطأ أو أهمل',{H:1,T:-1}],['حاول إنقاذه',{T:1,E:1}],['لا أحكم قبل التقرير',{A:2}]],'اتضح أنه حاول إنعاشه ثلاث ساعات. لكن... لا أحد في المستشفى يعرف من هو.'],
+['صديقك قال إنه كان في بيته ليلة السرقة، لكن كاميرا التقطت شخصاً يشبهه من بعيد.',[['يكذب',{H:1,T:-2}],['مجرد تشابه',{T:2,E:1}],['أطلب منه تفسيراً',{L:2,C:1}]],'الشخص في الكاميرا يحمل حقيبة صديقك. لكنه كان يسير عكس اتجاه الحي، وكأنه يهرب من شيء آخر.'],
+['طفل يبكي بجوار رجل غريب في محطة مهجورة، ويقول: «لا أعرفه».',[['أتدخل فوراً',{I:1,C:1,H:1}],['أراقب أولاً',{A:1,L:1}],['أتجاهل',{S:1,T:-1}]],'كان الرجل أباه. لكنه نظر إليك أنت، لا إلى الطفل، وابتسم.']],
+[['أنقذك رجل ذات مرة. اليوم يطلب منك أن تكذب من أجله أمام الجميع.',[['أكذب، لقد أنقذني',{E:2,T:1}],['أرفض؛ الصدق أهم',{L:2}],['أكذب ثم أندم',{E:1,A:-1,I:1}]]],
+['بضغطة زر تعرف أخطر أسرار أقرب أصدقائك، ولن يعلم أبداً.',[['أضغط',{C:2,T:-1}],['لا أضغط',{T:2}],['أضغط وأخبره',{L:1,E:1}]]],
+['إنقاذ شخص واحد تعرفه، أو خمسة لا تعرفهم. لا وقت للتفكير.',[['من أعرفه',{E:2}],['الخمسة',{L:2}],['أرفض الاختيار',{A:1,S:1}]]]],
+[['في آخر الممر باب نصف مفتوح. من خلفه صوت ينادي باسمك.',[['أفتحه',{I:1,A:1,T:1}],['أبتعد',{L:1,T:-1}],['أنادي: من هناك؟',{C:1,L:1}]]],
+['المرآة أمامك تعكس شخصاً يبتسم... وأنت لا تبتسم.',[['أبتسم له',{A:2,E:1}],['أكسر المرآة',{C:2,H:1}],['أحدّق حتى يتغيّر',{A:1,S:1,I:1}]]],
+['السؤال الأخير: هل تريد أن تعرف من أنت حقاً؟',[['نعم',{A:1,I:1,C:1}],['أخاف من الجواب',{E:1,S:1}],['أعرفني مسبقاً',{C:2,H:1}]]]]];
+/* ---------- engine ---------- */
+function ask(si,it){return new Promise(async res=>{const id=run,sc=si==1||si==2;
+put(`<div class=card><p class=st id=s></p>${si?`<p class=qq>${ST[si][2]}</p>`:''}<div id=os></div><p class=rv id=r></p><button id=nx disabled>التالي</button></div>`);
+scene(si);await ty($('#s'),it[0],si?20:28,id);if(id!==run)return;
+const os=$('#os');let pick=null,t0=Date.now(),shown=false;
+it[1].forEach((o,i)=>{const b=document.createElement('button');b.className='op';b.textContent=o[0];b.onclick=()=>{if(shown)return;sClick();if(pick===null&&(si==1||si==2)){const dt=Date.now()-t0;if(dt<3500)add(si,{H:1});else if(dt>12000)add(si,{A:1})}pick=i;os.querySelectorAll('.op').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('#nx').disabled=false};os.appendChild(b)});
+t0=Date.now();
+$('#nx').onclick=async()=>{if(pick===null)return;sClick();if(it[2]&&!shown){shown=true;os.querySelectorAll('.op').forEach(x=>x.disabled=true);$('#nx').disabled=true;await ty($('#r'),it[2],30,id);$('#nx').textContent='تابع';$('#nx').disabled=false;add(si,it[1][pick][1]);return}
+if(!it[2])add(si,it[1][pick][1]);done++;prog();res()}})}
+async function stage(si){const id=run;await gl();scene(si);put(`<p class=red style="font-size:20px;margin:0">${ST[si][0]}</p><p class=big id=t style="min-height:2em"></p>`);await ty($('#t'),ST[si][1],55,id);await sleep(1400)}
+async function main(){const id=run;for(let si=0;si<5;si++){await stage(si);if(id!==run)return;for(const it of D[si]){await ask(si,it);if(id!==run)return}}end(id)}
+function intro(){run++;A=[{},{},{},{},{}];done=0;prog();scene(0);const id=run;put(`<p class=big id=t></p><button id=b hidden>التالي</button>`);ty($('#t'),'مرحباً بك في هذه اللعبة.\nانقر على التالي للعب.',55,id).then(()=>{if(id===run)$('#b').hidden=false});
+$('#b').onclick=()=>{initAudio();sClick();main()}}
+/* ---------- analysis ---------- */
+const L={L:'المنطق',E:'العاطفة',T:'الثقة',H:'التسرّع في الحكم',A:'تحمّل الغموض',C:'السيطرة',S:'الكتمان',I:'الحدس'};
+const TY={L:['المهندس البارد','تفكّك العالم قطعة قطعة قبل أن تلمسه، وتخفي ارتباكك خلف الأرقام.','وضوح الرؤية والثبات تحت الضغط.','ليست كل الحقائق قابلة للقياس.','«الأرقام لا تكذب، لكن من يقرؤها يفعل.»'],
+E:['القلب العاري','تشعر بكل شيء بعمق، وتصدّق ما يقوله قلبك قبل عقلك.','التعاطف والقدرة على بناء الروابط.','القلب الذي يصدّق كل شيء يُكسر كثيراً.','«ما تخفيه الدموع، تفضحه العينان.»'],
+T:['المؤتمَن الأخير','تفتح الأبواب للغرباء، وتؤمن أن الخير هو الاحتمال الأرجح.','الدفء والصدق وحسن الظن.','هل تمنح ثقتك لمن يستحقها أم لمن يطلبها؟','«كل من وثقتَ به أخذ منك شيئاً... أو أعطاك درساً.»'],
+H:['القاضي المتعجّل','تحكم في ثوانٍ، وتثق بأن الانطباع الأول لا يخطئ.','الحسم وسرعة اتخاذ القرار.','الحكم السريع يخفي أحياناً التفصيلة الأهم.','«الحقيقة تحتاج وقتاً، وأنت لم تمنحها.»'],
+A:['الراصد الصبور','تعيش بارتياح في المناطق الرمادية، وتؤجّل الحكم حتى تكتمل الصورة.','الصبر والعمق وعدم الانجرار خلف الظاهر.','أحياناً يكون الانتظار هروباً من قرار.','«من ينتظر طويلاً يرى كل شيء... ولا يفعل شيئاً.»'],
+C:['حارس البوابة','تحب أن تمسك الخيوط بنفسك، وتعتبر الفوضى تهديداً شخصياً.','القيادة والجرأة في المواجهة.','ما الذي ستخسره لو تركت الباب مفتوحاً مرة؟','«من يمسك كل شيء، لا يلمس شيئاً حقاً.»'],
+S:['الظلّ الصامت','تراقب أكثر مما تتكلم، وتحتفظ بأسرارك كما تحتفظ بأنفاسك.','الاستقلال والغموض والخصوصية.','الوحدة تحمي... لكنها تعزل أيضاً.','«أخطر الأسرار ذلك الذي لا يعرفه صاحبه.»'],
+I:['العرّاف الأعمى','تسمع همساً لا يسمعه غيرك وتتحرك بلا برهان، وغالباً... تصيب.','البصيرة وسرعة الالتقاط.','الحدس يخدمك حتى يخدعك.','«ما رأيته في الظلام كان يراك أيضاً.»']};
+function end(id){gl().then(async()=>{document.getElementById('bg').style.opacity=.15;put('<p class="big red" id=t></p>');await sleep(2200);await ty($('#t'),'مبروك... لقد ضيّعنا لك وقتك بنجاح.',90,id);await sleep(2200);if(id!==run)return;put('<p class=big id=t style="font-size:clamp(20px,5vw,32px);min-height:2em"></p>');await ty($('#t'),'والآن... دعنا نخبرك من أنت.',70,id);await sleep(1800);if(id!==run)return;report()})}
+function report(){scene(4);$('#bg').style.opacity=.12;const ks=Object.keys(L),r=ks.map(k=>[k,tot(k)]).sort((a,b)=>b[1]-a[1]),t=TY[r[0][0]],sc=k=>Math.max(8,Math.min(100,Math.round(25+tot(k)*7)));
+const lg=tot('L'),em=tot('E'),H=tot('H'),Av=tot('A'),Tt=tot('T');
+const dec=lg>em+2?'تميل إلى العقل في قراراتك وتزن الأمور قبل أن تشعر بها.':em>lg+2?'قلبك هو من يوقّع قراراتك، والعقل يبرّرها لاحقاً.':'تتأرجح بين العقل والعاطفة بتوازن لافت.';
+const jud=H>=4?'تحكم بسرعة، وكثيراً ما تحسم قبل اكتمال المعطيات.':H<=1?'بطيء الحكم ومتأنٍّ، تنتظر ما وراء الظاهر.':'سرعتك في الحكم متوازنة، تتسرّع أحياناً وتتمهّل أحياناً.';
+const tr=Tt>=4?'تميل إلى الثقة حتى مع الغرباء.':Tt<=-1?'تحتفظ بمسافة أمان واسعة مع الآخرين.':'تثق بحذر، وتمنح الثقة تدريجياً.';
+const am=Av>=6?'تتعامل مع المعلومات الناقصة بهدوء، وتقبل أن بعض الأسئلة بلا إجابة.':Av<=2?'تضيق بالغموض وتميل إلى سدّ الفراغات بسرعة.':'تتحمّل الغموض إلى حدّ معقول ثم تبحث عن مخرج.';
+const ps=lg>=Math.max(tot('I'),tot('C'))?'تحلّل ثم تتحرك.':tot('I')>=tot('C')?'تقفز بحدسك أولاً ثم تبحث عن الأسباب.':'تفرض حلولك وتقود المسار.';
+const cn=[];if(early('T')>=2&&late('T')<=0)cn.push('قلتَ إنك تثق بسهولة، لكن مواقفك اللاحقة كانت أكثر حذراً.');if(early('T')<=0&&late('T')>=3)cn.push('ادّعيت الحذر، لكنك منحت ثقتك بسخاء حين جاء الموقف.');
+if(early('L')-early('E')>=2&&late('E')>late('L'))cn.push('قلتَ إن العقل يقودك، لكن عاطفتك حسمت المواقف الصعبة.');if(early('E')-early('L')>=2&&late('L')>late('E'))cn.push('قلتَ إن العاطفة تقودك، لكنك لجأت إلى المنطق عند الشدّة.');if(early('S')>=3&&late('E')>=4)cn.push('تقول إنك تخفي مشاعرك، لكن اختياراتك تفضحها.');
+if(!cn.length)cn.push('لم نجد تناقضاً صارخاً بين ما قلته وما فعلته... وهذا بحد ذاته مثير للشك.');
+put(`<div class=dos><div class=stamp>سرّي</div><h2>ملف رقم 0451 — تسريب</h2><p style="opacity:.6;font-size:15px">الاسم: <span class=rd>مجهول مجهول</span> • الموقع: <span class=rd>محجوب</span></p>
+<h3>نمط الشخصية</h3><p style="font-size:1.5em;color:var(--gl)">${t[0]}</p><p>${t[1]}</p>
+<h3>القياسات</h3>${r.map(([k])=>`<div class=bar><span>${L[k]}</span><i><b data-w=${sc(k)}></b></i></div>`).join('')}
+<h3>التحليل</h3><p>• طريقة القرار: ${dec}</p><p>• سرعة الحكم: ${jud}</p><p>• الثقة: ${tr}</p><p>• المعلومات الناقصة: ${am}</p><p>• حلّ المشكلات: ${ps}</p><p>• أوضح سماتك: ${L[r[0][0]]} ثم ${L[r[1][0]]}.</p>
+<h3>التناقضات المرصودة</h3>${cn.map(c=>`<p>◾ ${c}</p>`).join('')}
+<h3>نقاط القوة المحتملة</h3><p>${t[2]}</p><h3>جوانب تستحق التأمل</h3><p>${t[3]}</p>
+<h3>الكلمة الأخيرة</h3><p class=red style="font-size:1.2em">${t[4]}</p>
+<p class=cap>هذا تقرير ترفيهي مبني على اختياراتك داخل اللعبة، وليس تشخيصاً نفسياً حقيقياً.</p><div style="text-align:center;margin-top:18px"><button id=rp>إعادة اللعب</button></div></div>`);
+setTimeout(()=>document.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%'),600);$('#rp').onclick=()=>{sClick();gl();$('#bg').style.opacity=.5;intro()};W.scrollIntoView()}
+intro();
+</script></body></html>
